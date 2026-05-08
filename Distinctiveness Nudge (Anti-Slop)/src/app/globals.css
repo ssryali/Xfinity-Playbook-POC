@@ -1,0 +1,276 @@
+:root {
+  --background: #fbfbfd;
+  --surface: #ffffff;
+  --surface-soft: #fcfcff;
+  --ink: #15171c;
+  --muted: #5e6169;
+  --line: #d9dde6;
+  --line-soft: #ebeef5;
+  --accent: #5629d9;
+  --accent-strong: #421cc1;
+  --accent-soft: #f3eeff;
+  --badge-blue: #d9ebff;
+  --shadow: rgba(18, 22, 33, 0.05);
+  --error: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+.shell {
+  min-height: 100vh;
+  padding: 0 0 40px;
+  background: var(--background);
+  color: var(--ink);
+}
+
+.workspace {
+  width: min(1088px, 100%);
+  margin: 0 auto;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.guardrail-card {
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px var(--shadow);
+}
+
+.guardrail-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.guardrail-id,
+.small-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.guardrail-id {
+  padding: 0 10px;
+}
+
+.guardrail-story {
+  max-width: 880px;
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.guardrail-story strong {
+  color: var(--accent-strong);
+}
+
+.guardrail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 14px;
+  color: #53565f;
+  font-size: 0.76rem;
+}
+
+.guardrail-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.guardrail-meta .small-pill {
+  min-height: 24px;
+  padding: 0 9px;
+  background: var(--badge-blue);
+  color: #175ea6;
+  font-size: 0.66rem;
+}
+
+.workstream {
+  display: grid;
+  gap: 12px;
+}
+
+.work-card {
+  margin-bottom: 0;
+}
+
+.field {
+  display: grid;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+textarea {
+  min-height: 190px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  line-height: 1.5;
+  outline: none;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+textarea::placeholder {
+  color: var(--muted);
+}
+
+button {
+  width: fit-content;
+  min-width: 92px;
+  min-height: 30px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 12px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: none;
+  transition:
+    background 160ms ease,
+    opacity 160ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.action-row {
+  justify-content: flex-start;
+}
+
+.action-row button {
+  margin-left: auto;
+}
+
+.output-copy {
+  min-height: 132px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: var(--surface-soft);
+}
+
+.output-copy p {
+  margin-bottom: 0;
+  color: var(--ink);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.output-copy .placeholder {
+  color: var(--muted);
+}
+
+.output-copy .error {
+  color: var(--error);
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding: 0 0 28px;
+  }
+
+  .guardrail-card,
+  .work-card {
+    padding: 16px;
+  }
+
+  .guardrail-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .guardrail-story {
+    font-size: 0.8rem;
+  }
+
+  .guardrail-meta {
+    gap: 10px 14px;
+  }
+
+  .action-row button {
+    margin-left: 0;
+  }
+}
